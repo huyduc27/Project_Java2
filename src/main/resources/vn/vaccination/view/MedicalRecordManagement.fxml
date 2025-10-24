@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="vn.vaccination.controller.MedicalRecordManagementController"
+      spacing="15"
+      stylesheets="@../style.css">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="🏥 QUẢN LÝ HỒ SƠ BỆNH ÁN" styleClass="page-title">
+            <font>
+                <Font name="System Bold" size="20"/>
+            </font>
+        </Label>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="➕ Thêm hồ sơ bệnh án" onAction="#handleAdd" styleClass="primary-button"/>
+    </HBox>
+    
+    <!-- Search Box -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Tìm kiếm:"/>
+        <TextField fx:id="searchField" promptText="Nhập tên bệnh nhân, chẩn đoán..." prefWidth="300"/>
+        <Button text="🔍 Tìm" onAction="#handleSearch" styleClass="secondary-button"/>
+        <Button text="🔄 Làm mới" onAction="#handleRefresh" styleClass="secondary-button"/>
+    </HBox>
+    
+    <!-- Table -->
+    <TableView fx:id="medicalRecordTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="visitDateColumn" text="Ngày khám" prefWidth="100"/>
+            <TableColumn fx:id="personColumn" text="Bệnh nhân" prefWidth="180"/>
+            <TableColumn fx:id="doctorColumn" text="Bác sĩ" prefWidth="150"/>
+            <TableColumn fx:id="symptomsColumn" text="Triệu chứng" prefWidth="200"/>
+            <TableColumn fx:id="diagnosisColumn" text="Chẩn đoán" prefWidth="200"/>
+            <TableColumn fx:id="treatmentColumn" text="Điều trị" prefWidth="200"/>
+            <TableColumn fx:id="actionColumn" text="Hành động" prefWidth="150"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+    
+    <!-- Status Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Tổng số hồ sơ:"/>
+        <Label fx:id="totalRecordsLabel" text="0" styleClass="stats-value"/>
+    </HBox>
+</VBox>
+

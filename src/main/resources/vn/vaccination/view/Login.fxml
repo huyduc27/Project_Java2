@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="vn.vaccination.controller.LoginController"
+            styleClass="root"
+            stylesheets="@../style.css">
+    
+    <center>
+        <VBox alignment="CENTER" spacing="20" maxWidth="400">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+            
+            <!-- Header -->
+            <VBox alignment="CENTER" spacing="10">
+                <Label text="HỆ THỐNG QUẢN LÝ TIÊM CHỦNG" styleClass="title">
+                    <font>
+                        <Font name="System Bold" size="20"/>
+                    </font>
+                </Label>
+                <Label text="Đăng nhập" styleClass="subtitle">
+                    <font>
+                        <Font size="16"/>
+                    </font>
+                </Label>
+            </VBox>
+            
+            <!-- Login Form -->
+            <VBox spacing="15" styleClass="card">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+                
+                <!-- Username Field -->
+                <VBox spacing="5">
+                    <Label text="Tên đăng nhập:"/>
+                    <TextField fx:id="usernameField" promptText="Nhập tên đăng nhập"/>
+                </VBox>
+                
+                <!-- Password Field -->
+                <VBox spacing="5">
+                    <Label text="Mật khẩu:"/>
+                    <PasswordField fx:id="passwordField" promptText="Nhập mật khẩu"/>
+                </VBox>
+                
+                <!-- Error Label -->
+                <Label fx:id="errorLabel" styleClass="error-text" wrapText="true" visible="false"/>
+                
+                <!-- Login Button -->
+                <Button text="Đăng nhập" onAction="#handleLogin" styleClass="primary-button" maxWidth="Infinity">
+                    <font>
+                        <Font name="System Bold" size="14"/>
+                    </font>
+                </Button>
+                
+                <!-- Demo Accounts Info -->
+                <VBox spacing="8" styleClass="info-box">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+                    <Label text="TÀI KHOẢN DEMO:" styleClass="info-title">
+                        <font>
+                            <Font name="System Bold" size="12"/>
+                        </font>
+                    </Label>
+                    <Label text="Admin: admin / admin123"/>
+                    <Label text="Bác sĩ: doctor1 / doctor123"/>
+                    <Label text="Điều dưỡng: nurse1 / nurse123"/>
+                    <Label text="Lễ tân: receptionist1 / reception123"/>
+                    <Label text="Thu ngân: cashier1 / cashier123"/>
+                    <Label text="Quản kho: warehouse1 / warehouse123"/>
+                    <Label text="Khách hàng: customer1 / customer123"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </center>
+    
+    <bottom>
+        <Label text="© 2024 Vaccination Management System" styleClass="footer-text">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+        </Label>
+    </bottom>
+</BorderPane>
+

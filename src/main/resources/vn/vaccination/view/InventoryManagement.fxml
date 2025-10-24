@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="vn.vaccination.controller.InventoryManagementController"
+      spacing="15"
+      stylesheets="@../style.css">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="📦 QUẢN LÝ TỒN KHO VACCINE" styleClass="page-title">
+            <font>
+                <Font name="System Bold" size="20"/>
+            </font>
+        </Label>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="➕ Nhập kho" onAction="#handleImport" styleClass="primary-button"/>
+        <Button text="📊 Báo cáo tồn kho" onAction="#handleReport" styleClass="secondary-button"/>
+    </HBox>
+    
+    <!-- Warnings -->
+    <VBox fx:id="warningBox" spacing="5" visible="false" managed="false">
+        <Label text="⚠️ CẢNH BÁO TỒN KHO" styleClass="warning-title">
+            <font>
+                <Font name="System Bold" size="14"/>
+            </font>
+        </Label>
+        <TextArea fx:id="warningArea" editable="false" prefRowCount="3" styleClass="warning-area"/>
+    </VBox>
+    
+    <!-- Search Box -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Tìm kiếm:"/>
+        <TextField fx:id="searchField" promptText="Nhập tên vaccine, số lô..." prefWidth="300"/>
+        <Button text="🔍 Tìm" onAction="#handleSearch" styleClass="secondary-button"/>
+        <Button text="🔄 Làm mới" onAction="#handleRefresh" styleClass="secondary-button"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Lọc theo:"/>
+        <ComboBox fx:id="filterComboBox" onAction="#handleFilter" prefWidth="150"/>
+    </HBox>
+    
+    <!-- Table -->
+    <TableView fx:id="inventoryTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="vaccineCodeColumn" text="Mã VC" prefWidth="100"/>
+            <TableColumn fx:id="vaccineNameColumn" text="Tên vaccine" prefWidth="200"/>
+            <TableColumn fx:id="lotNumberColumn" text="Số lô" prefWidth="100"/>
+            <TableColumn fx:id="quantityColumn" text="SL" prefWidth="80"/>
+            <TableColumn fx:id="expiryDateColumn" text="HSD" prefWidth="100"/>
+            <TableColumn fx:id="supplierColumn" text="NCC" prefWidth="120"/>
+            <TableColumn fx:id="storageColumn" text="Vị trí" prefWidth="100"/>
+            <TableColumn fx:id="statusColumn" text="Trạng thái" prefWidth="100"/>
+            <TableColumn fx:id="actionColumn" text="Hành động" prefWidth="200"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+    
+    <!-- Status Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="Tổng số lô:"/>
+        <Label fx:id="totalLotsLabel" text="0" styleClass="stats-value"/>
+        <Separator orientation="VERTICAL"/>
+        <Label text="Tổng số lượng:"/>
+        <Label fx:id="totalQuantityLabel" text="0" styleClass="stats-value"/>
+    </HBox>
+</VBox>
+

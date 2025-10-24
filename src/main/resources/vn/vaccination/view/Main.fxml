@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="vn.vaccination.controller.MainController" stylesheets="@../style.css">
+    
+    <!-- Header -->
+    <top>
+        <VBox styleClass="header">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                <Label text="HỆ THỐNG QUẢN LÝ TIÊM CHỦNG VIỆT NAM" styleClass="header-title" HBox.hgrow="ALWAYS">
+                    <font>
+                        <Font name="System Bold" size="24"/>
+                    </font>
+                </Label>
+                <VBox alignment="CENTER_RIGHT" spacing="5">
+                    <Label fx:id="currentUserLabel" text="User Name (Role)" styleClass="user-label">
+                        <font>
+                            <Font name="System Bold" size="13"/>
+                        </font>
+                    </Label>
+                    <Button text="🚪 Đăng xuất" onAction="#handleLogout" styleClass="logout-button"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" spacing="5" prefWidth="250">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <Label text="MENU CHÍNH" styleClass="sidebar-header">
+                <font>
+                    <Font name="System Bold" size="14"/>
+                </font>
+            </Label>
+            
+            <Separator/>
+            
+            <Button text="📊 Tổng quan" onAction="#loadDashboard" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button fx:id="btnPersonManagement" text="👥 Quản lý người dân" onAction="#showPersonManagement" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button fx:id="btnVaccineManagement" text="💉 Quản lý vắc xin" onAction="#showVaccineManagement" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button fx:id="btnRecordManagement" text="📋 Hồ sơ tiêm chủng" onAction="#showRecordManagement" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button fx:id="btnAppointmentManagement" text="📅 Lịch hẹn tiêm chủng" onAction="#showAppointmentManagement" styleClass="menu-button" maxWidth="Infinity"/>
+            
+            <Separator/>
+            <Label text="CHỨC NĂNG NÂNG CAO" styleClass="sidebar-header">
+                <font>
+                    <Font name="System Bold" size="12"/>
+                </font>
+            </Label>
+            
+            <Button fx:id="btnUserManagement" text="👤 Quản lý người dùng" onAction="#showUserManagement" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button fx:id="btnMedicalRecords" text="🏥 Hồ sơ bệnh án" onAction="#showMedicalRecordManagement" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button fx:id="btnPayment" text="💰 Thanh toán" onAction="#showPaymentManagement" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button fx:id="btnInventory" text="📦 Quản lý kho" onAction="#showInventoryManagement" styleClass="menu-button" maxWidth="Infinity"/>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <Separator/>
+            
+            <VBox spacing="10" styleClass="stats-box">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                
+                <Label text="THỐNG KÊ NHANH" styleClass="stats-header">
+                    <font>
+                        <Font name="System Bold" size="12"/>
+                    </font>
+                </Label>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Người dân:" styleClass="stats-label"/>
+                    <Label fx:id="totalPersonsLabel" text="0" styleClass="stats-value"/>
+                </HBox>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Vắc xin:" styleClass="stats-label"/>
+                    <Label fx:id="totalVaccinesLabel" text="0" styleClass="stats-value"/>
+                </HBox>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Hồ sơ:" styleClass="stats-label"/>
+                    <Label fx:id="totalRecordsLabel" text="0" styleClass="stats-value"/>
+                </HBox>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Lịch hẹn:" styleClass="stats-label"/>
+                    <Label fx:id="scheduledAppointmentsLabel" text="0" styleClass="stats-value"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </left>
+    
+    <!-- Content Area -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <VBox alignment="CENTER" spacing="20">
+                <Label text="🏥 Chào mừng đến với Hệ thống Quản lý Tiêm chủng" styleClass="welcome-title">
+                    <font>
+                        <Font name="System Bold" size="20"/>
+                    </font>
+                </Label>
+                <Label text="Vui lòng chọn chức năng từ menu bên trái" styleClass="welcome-subtitle">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </Label>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>
+
